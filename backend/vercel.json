@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "app/main.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "app/main.py"
+    }
+  ],
+  "env": {
+    "XAI_API_KEY": "@xai_api_key",
+    "TAVILY_API_KEY": "@tavily_api_key",
+    "SECRET_KEY": "@secret_key",
+    "XAI_MODEL": "grok-beta",
+    "TEMPERATURE": "0.7",
+    "MAX_TOKENS": "2048",
+    "HOST": "0.0.0.0",
+    "CORS_ORIGINS": "https://grokcare-ai.vercel.app,http://localhost:3000"
+  },
+  "build": {
+    "env": {
+      "PYTHONPATH": "$PYTHONPATH:./backend"
+    }
+  },
+  "functions": {
+    "app/main.py": {
+      "runtime": "python3.11",
+      "maxDuration": 30
+    }
+  }
+}
